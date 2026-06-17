@@ -63,6 +63,8 @@
 - [x] Añadir al README el enlace al agente Linux `Neikon/kinetic_sol` y aclarar las dos vías de apagado remoto
 - [x] Añadir guía detallada para configurar apagado remoto por SSH en equipos Linux
 - [x] Añadir guía detallada para configurar apagado remoto por SSH en TrueNAS SCALE desde la Web UI
+- [x] Diagnosticar cierre SSH en Android 17 durante `preauth` y confirmar que una APK recompilada con los workarounds actuales de SSHJ vuelve a conectar correctamente
+- [x] Actualizar AGP a `9.2.1` tras la sincronización solicitada por Android Studio
 
 ## Checklist en curso
 
