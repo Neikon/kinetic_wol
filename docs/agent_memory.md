@@ -102,6 +102,7 @@
 - Los flags heredados de compatibilidad añadidos por Android Studio se han eliminado para reducir warnings y deuda técnica
 - La build `assembleDebug` compila correctamente en el entorno Android Studio del usuario tras la limpieza inicial
 - Android Studio actualizó la toolchain del proyecto a AGP `9.2.0` y Gradle `9.4.1`
+- Android Studio actualizó la toolchain del proyecto a AGP `9.2.1`; el cambio se produjo tras recompilar e instalar una APK que resolvió el fallo SSH observado en Android 17.
 - El pipeline de GitHub Actions debe usar Gradle `9.4.1`; falló al quedarse fijado en `9.3.1` tras la actualización de AGP
 - El workflow se ajustó para usar actions que ya declaran Node.js 24 y para configurar Android SDK con `sdkmanager` directo, evitando `android-actions/setup-android@v3`
 - El usuario confirmó que el pipeline resultante funciona y ya no muestra warnings de Node.js 20
@@ -118,3 +119,4 @@
 - La clave privada SSH se persiste por ahora en `Room`, igual que el token del agente; si la funcionalidad madura, habrá que mover ambos secretos a almacenamiento más seguro
 - La carga de ciertos formatos de clave puede depender de la compatibilidad real de `sshj` en Android con el formato pegado por el usuario
 - El test de conexión SSH valida red, fingerprint, clave y ejecución remota, pero no garantiza por sí mismo que `sudoers` esté correctamente preparado para el comando final de apagado
+- En Android 17 se observó un cierre SSH en `preauth` cuando el móvil seguía ejecutando una APK antigua que negociaba `curve25519` y host key `ssh-ed25519`; reinstalar una build actualizada con los workarounds de SSHJ resolvió el caso práctico.
